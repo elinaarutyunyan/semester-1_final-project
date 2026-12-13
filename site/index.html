@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101c31" />
+    <meta
+      name="description"
+      content="Орбита — учебный проект сервиса бронирования астрономических наблюдений."
+    />
+    <title>Орбита — проект астрономического клуба</title>
+    <style>
+      :root {
+        font-family: Arial, sans-serif;
+        color: #17243a;
+        background: #f7f6f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .hero {
+        padding: 42px max(6vw, 22px) 52px;
+        background: #101c31;
+        color: #fff;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 62px;
+      }
+      .brand {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+      .brand span {
+        display: block;
+        margin-top: 5px;
+        color: #aab4c4;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+      .tag {
+        color: #e5bd83;
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .eyebrow {
+        color: #a5b2c8;
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+      h1 {
+        margin: 16px 0;
+        font-size: clamp(46px, 7vw, 82px);
+        line-height: 0.98;
+        letter-spacing: -4px;
+      }
+      h1 em {
+        color: #e5bd83;
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      .hero p {
+        max-width: 430px;
+        color: #c1cad8;
+        line-height: 1.8;
+        font-size: 14px;
+      }
+      .planet {
+        display: block;
+        width: min(34vw, 280px);
+        aspect-ratio: 1;
+        margin: auto;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 25%, #e1d7c6, #8191a9 48%, #344967 78%);
+        box-shadow:
+          inset -28px -20px 42px #17243a88,
+          0 0 70px #8a9bb733;
+        position: relative;
+      }
+      .planet:after {
+        content: '';
+        position: absolute;
+        left: -30%;
+        top: 38%;
+        width: 160%;
+        height: 28%;
+        border: 12px solid #e8d3b2aa;
+        border-radius: 50%;
+        transform: rotate(-18deg);
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 62px 24px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+      .heading h2 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 54px);
+        letter-spacing: -2px;
+      }
+      .heading h2 em {
+        color: #536da9;
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      .heading p {
+        max-width: 290px;
+        color: #69758a;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        padding: 18px;
+        border: 1px solid #dce4ef;
+        border-radius: 14px;
+        background: white;
+      }
+      .card small {
+        color: #63748d;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+      .card h3 {
+        font-size: 17px;
+      }
+      .card p {
+        color: #58677e;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .feature {
+        padding: 9px;
+        border-radius: 8px;
+        background: #f0f4ff;
+        color: #344e9b;
+        font-size: 11px;
+      }
+      .footer {
+        padding: 24px max(6vw, 22px);
+        background: #101c31;
+        color: #aab4c4;
+        font-size: 10px;
+        letter-spacing: 1px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .links a {
+        display: inline-block;
+        margin: 4px 8px 4px 0;
+        padding: 12px 16px;
+        border: 1px solid #cbd2dc;
+        border-radius: 7px;
+        color: #17243a;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .shots figure {
+        margin: 0;
+      }
+      .shots img {
+        display: block;
+        width: 100%;
+        border: 1px solid #dce1e8;
+        border-radius: 12px;
+      }
+      .shots figcaption {
+        padding: 9px 2px;
+        color: #69758a;
+        font-size: 11px;
+      }
+      @media (max-width: 680px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          margin-bottom: 42px;
+        }
+        .planet {
+          width: 190px;
+          margin: 28px auto 0;
+        }
+        .heading {
+          display: block;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .shots {
+          grid-template-columns: 1fr;
+        }
+        .footer {
+          display: block;
+        }
+        .footer span {
+          display: block;
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="top">
+        <div class="brand">ОРБИТА<span>АСТРОНОМИЧЕСКИЙ КЛУБ</span></div>
+        <div class="tag">УЧЕБНЫЙ ПРОЕКТ · 2026</div>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">НАУКА БЛИЖЕ, ЧЕМ КАЖЕТСЯ</div>
+          <h1>Посмотри на<br /><em>большее.</em></h1>
+          <p>
+            Сервис бронирования мест на наблюдательных встречах. Луна, планеты и созвездия — выбери,
+            что откроется тебе сегодня.
+          </p>
+        </div>
+        <div class="planet" role="img" aria-label="Стилизованная планета с кольцами"></div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="heading">
+          <div>
+            <div class="eyebrow">О ПРОЕКТЕ</div>
+            <h2>Открываем<br /><em>Вселенную</em></h2>
+          </div>
+          <p>
+            Одностраничный сервис с каталогом из 12 учебных мероприятий, серверной проверкой
+            вместимости, заявками и отменой бронирования.
+          </p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/__REPOSITORY__">Открыть репозиторий ↗</a
+          ><a href="https://github.com/__REPOSITORY__/releases">Выпуски ↗</a>
+        </div>
+      </section>
+      <section style="margin-top: 58px">
+        <div class="eyebrow">ИНТЕРФЕЙС ПРОЕКТА</div>
+        <div class="shots">
+          <figure>
+            <img
+              src="assets/preview-desktop.png"
+              alt="Снимок каталога мероприятий на широком экране"
+            />
+            <figcaption>Широкий экран — каталог мероприятий и фильтры.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/preview-mobile.png"
+              alt="Снимок мобильной версии главного экрана Орбиты"
+            />
+            <figcaption>Мобильный экран — адаптивная версия главного экрана.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section style="margin-top: 58px">
+        <div class="eyebrow">КАК ЗАПУСТИТЬ</div>
+        <div class="cards">
+          <article class="card">
+            <small>ЛОКАЛЬНО</small>
+            <h3>npm ci</h3>
+            <p>Затем в двух терминалах: npm run dev и npm start. Открой адрес Vite из терминала.</p>
+          </article>
+          <article class="card">
+            <small>В КОНТЕЙНЕРЕ</small>
+            <h3>Docker Compose</h3>
+            <p>В корне репозитория выполни docker compose up --build и открой localhost:3000.</p>
+          </article>
+          <article class="card">
+            <small>ПРОВЕРКИ</small>
+            <h3>npm run check</h3>
+            <p>Проверка типов, линтеров, форматирования, unit-тестов и production-сборки.</p>
+          </article>
+        </div>
+      </section>
+      <section style="margin-top: 58px">
+        <div class="eyebrow">ТЕХНОЛОГИИ</div>
+        <div class="cards">
+          <article class="card">
+            <small>01 / FRONTEND</small>
+            <h3>TypeScript + Vite</h3>
+            <p>Каталог, фильтры, форма, браузерное хранение и Custom Element с Shadow DOM.</p>
+          </article>
+          <article class="card">
+            <small>02 / BACKEND</small>
+            <h3>Node.js HTTP</h3>
+            <p>Независимая проверка данных, расчёт остатка, создание и отмена заявок.</p>
+          </article>
+          <article class="card">
+            <small>03 / STORAGE</small>
+            <h3>JSON + File System</h3>
+            <p>Учебный seed и отдельные рабочие данные в подключаемом volume.</p>
+          </article>
+        </div>
+      </section>
+      <section style="margin-top: 58px">
+        <div class="eyebrow">ВЕРСИЯ СТРАНИЦЫ</div>
+        <p style="color: #69758a; font-size: 12px; line-height: 1.8">
+          Репозиторий: <a href="https://github.com/__REPOSITORY__">__REPOSITORY__</a><br />Commit:
+          <code>__COMMIT_SHA__</code><br />Эта GitHub Pages страница описывает проект. Полный сервис
+          запускается локально или в контейнере с Node.js.
+        </p>
+      </section>
+    </main>
+    <footer class="footer">
+      <strong>ОРБИТА · АСТРОНОМИЧЕСКИЙ КЛУБ</strong
+      ><span>ВСЕ ДАННЫЕ ВЫМЫШЛЕННЫЕ · УЧЕБНЫЙ ПРОЕКТ</span>
+    </footer>
+  </body>
+</html>
