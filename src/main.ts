@@ -1,5 +1,7 @@
 import './styles.css'
+import { AppController } from './ui/controller'
 
-const status = document.getElementById('startup-status')
-if (!status) throw new Error('Не найден элемент startup-status')
-status.textContent = 'TypeScript-модуль подключён. Можно начинать работу.'
+const app = document.querySelector<HTMLElement>('#app')
+if (!app) throw new Error('Не найден корневой элемент приложения.')
+
+new AppController(app)

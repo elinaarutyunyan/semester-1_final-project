@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: orbita-astronomy-club:local
+    container_name: orbita-app
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/.runtime
+    volumes:
+      - orbita-data:/app/.runtime
+    restart: unless-stopped
+
+volumes:
+  orbita-data:
