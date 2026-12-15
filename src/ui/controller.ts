@@ -268,7 +268,9 @@ export class AppController {
   private filteredItems(): Item[] {
     const normalized = this.search.trim().toLocaleLowerCase('ru')
     return this.items.filter((item) => {
-      const matchesSearch = item.title.toLocaleLowerCase('ru').includes(normalized)
+      const matchesSearch =
+        item.title.toLocaleLowerCase('ru').includes(normalized) ||
+        item.description.toLocaleLowerCase('ru').includes(normalized)
       const matchesCategory = this.category === 'all' || item.category === this.category
       return matchesSearch && matchesCategory
     })
