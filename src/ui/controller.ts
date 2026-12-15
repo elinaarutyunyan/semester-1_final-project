@@ -254,7 +254,7 @@ export class AppController {
       this.renderCatalog()
       this.renderSelected()
     } else if (catalogError) {
-      catalogError.textContent = errorText(itemsResult.reason)
+      catalogError.textContent = `Не удалось загрузить каталог: ${errorText(itemsResult.reason)}. Повторите попытку.`
       catalogError.hidden = false
       const count = this.root.querySelector<HTMLElement>('#catalog-count')
       if (count && this.items.length === 0) count.textContent = 'Каталог пока недоступен.'
