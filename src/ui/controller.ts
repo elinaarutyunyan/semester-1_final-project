@@ -5,10 +5,14 @@ import { parseQuantity, validateEmail } from '../domain/validation'
 import { loadDraft, removeDraft, saveDraft } from '../storage/draft'
 import { loadFilters, saveFilters } from '../storage/filters'
 import { CATEGORIES } from '../models/types'
-import type { Booking, Draft, Item } from '../models/types'
+import type { Booking, BookingStatus, Draft, Item } from '../models/types'
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : 'Произошла неизвестная ошибка.'
+}
+
+function statusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
 }
 
 function makeElement<K extends keyof HTMLElementTagNameMap>(
@@ -110,7 +114,7 @@ export class AppController {
     this.root
       .querySelector('#retry-load')
       ?.addEventListener('click', () => void this.refreshData(true))
-    this.root.querySelector('#catalog-grid')?.addEventListener('item-select', (event) => {
+    this.root.querySelector('#catalog-grid')?.addEventListener('defense-select', (event) => {
       if (!(event instanceof CustomEvent) || !isDetail(event.detail)) return
       this.selectedItemId = event.detail.id
       this.renderCatalog()
@@ -551,7 +555,7 @@ export class AppController {
       }
       const actions = makeElement('div', 'booking-row__actions')
       const status = makeElement('span', `status status--${booking.status}`)
-      status.textContent = booking.status === 'active' ? 'Активна' : 'Отменена'
+      status.textContent = statusLabel(booking.status)
       actions.append(status)
       if (booking.status === 'active') {
         const cancel = makeElement('button', 'text-button text-button--danger')
