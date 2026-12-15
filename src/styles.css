@@ -808,7 +808,7 @@ textarea:focus-visible {
     flex-direction: column;
     gap: 12px;
   }
-  
+
   .form-actions > * {
     width: 100%;
   }
