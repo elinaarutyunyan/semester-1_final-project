@@ -1,7 +1,7 @@
 import { isRecord } from '../domain/validation'
 import type { Draft } from '../models/types'
 
-const DRAFT_KEY = 'orbita.booking-draft.v1'
+const DRAFT_KEY = 'orbita.booking-draft.v1:defense'
 
 export function saveDraft(draft: Draft): void {
   try {
