@@ -10,7 +10,7 @@ export class ItemCard extends HTMLElement {
     if (!this.currentItem) return
     const button = this.root.querySelector('button')
     button?.dispatchEvent(
-      new CustomEvent('item-select', {
+      new CustomEvent('defense-select', {
         bubbles: true,
         composed: true,
         detail: { id: this.currentItem.id },
