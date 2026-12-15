@@ -802,6 +802,18 @@ textarea:focus-visible {
   }
 }
 
+@media (width <= 480px) {
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .form-actions > * {
+    width: 100%;
+  }
+}
+
 @media (width <= 420px) {
   .brand {
     font-size: 13px;
@@ -836,15 +848,6 @@ textarea:focus-visible {
   .booking-row__actions {
     width: 100%;
     justify-content: space-between;
-  }
-
-  .form-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .form-actions .button {
-    width: 100%;
   }
 }
 
