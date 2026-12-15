@@ -127,9 +127,9 @@ export function validateBooking(value) {
     typeof value.quantity !== 'number' ||
     !Number.isInteger(value.quantity) ||
     value.quantity < 1 ||
-    value.quantity > 5
+    value.quantity > 3
   ) {
-    throw new HttpError(400, 'VALIDATION_ERROR', 'Количество должно быть целым числом от 1 до 5.')
+    throw new HttpError(400, 'VALIDATION_ERROR', 'Количество должно быть целым числом от 1 до 3.')
   }
 
   if (
