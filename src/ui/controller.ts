@@ -60,7 +60,7 @@ export class AppController {
               <div class="form-row"><label for="name-input">Твоё имя</label><input id="name-input" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
               <div class="form-row"><label for="email-input">Электронная почта</label><input id="email-input" name="email" type="email" maxlength="120" autocomplete="email" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
               <div class="form-row form-row--short"><label for="quantity-input">Количество мест <span>от 1 до 5</span></label><input id="quantity-input" name="quantity" type="text" inputmode="numeric" value="1" required aria-describedby="quantity-error"><span class="field-error" id="quantity-error"></span></div>
-              <div class="form-row"><label for="comment-input">Комментарий <span>необязательно</span></label><textarea id="comment-input" name="comment" maxlength="200" rows="3" aria-describedby="comment-error"></textarea><span class="field-error" id="comment-error"></span></div>
+              <div class="form-row"><label for="comment-input">Комментарий <span>необязательно</span><span class="field-counter" id="comment-counter" aria-live="polite">0 / 200</span></label><textarea id="comment-input" name="comment" maxlength="200" rows="3" aria-describedby="comment-error"></textarea><span class="field-error" id="comment-error"></span></div>
               <div class="form-actions"><button class="button button--primary" id="submit-booking" data-testid="submit-booking" type="submit">Забронировать место <span>↗</span></button><button class="text-button" id="save-draft" type="button">Сохранить черновик</button><button class="text-button text-button--muted" id="clear-form" type="button">Очистить форму</button></div>
               <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
             </form>
@@ -75,6 +75,7 @@ export class AppController {
     this.bindEvents()
     this.restoreFilters()
     this.restoreDraft()
+    this.updateCommentCounter()
     void this.refreshData(true)
   }
 
@@ -102,6 +103,8 @@ export class AppController {
       this.persistFilters()
       this.renderCatalog()
     })
+    const comment = this.root.querySelector<HTMLTextAreaElement>('#comment-input')
+    comment?.addEventListener('input', () => this.updateCommentCounter())
     this.root.querySelector('#reset-filters')?.addEventListener('click', () => this.resetFilters())
     this.root.querySelector('#empty-reset')?.addEventListener('click', () => this.resetFilters())
     this.root
@@ -128,6 +131,13 @@ export class AppController {
       const id = button?.dataset.cancelId
       if (button && id) void this.cancel(id, button)
     })
+  }
+
+  private updateCommentCounter(): void {
+    const textarea = this.root.querySelector<HTMLTextAreaElement>('#comment-input')
+    const counter = this.root.querySelector<HTMLElement>('#comment-counter')
+    if (!textarea || !counter) return
+    counter.textContent = `${textarea.value.length} / 200`
   }
 
   private restoreFilters(): void {
@@ -174,6 +184,7 @@ export class AppController {
       )
       if (field) field.value = value
     }
+    this.updateCommentCounter()
     this.renderSelected()
   }
 
@@ -435,6 +446,7 @@ export class AppController {
       form.reset()
       const quantityInput = this.root.querySelector<HTMLInputElement>('#quantity-input')
       if (quantityInput) quantityInput.value = '1'
+      this.updateCommentCounter()
       let cleanupWarning = ''
       try {
         removeDraft()
@@ -558,6 +570,7 @@ export class AppController {
     form?.reset()
     this.selectedItemId = null
     this.clearFieldErrors()
+    this.updateCommentCounter()
     try {
       removeDraft()
       this.setFormMessage('Форма и черновик очищены. Серверные заявки сохранены.', false)
